@@ -1022,7 +1022,7 @@
         body: JSON.stringify(payload)
       });
 
-      if (!res.ok) throw new Error('Server error ' + res.status);
+      if (!res.ok) throw new Error(res.status === 403 ? 'Wrong access code. Check it and try again - capital letters matter.' : 'Server error ' + res.status);
 
       const result = await res.json();
       const data = result.data || result;
@@ -1032,7 +1032,7 @@
 
     } catch (err) {
       formError.style.display = 'block';
-      formError.textContent = 'Could not reach the server. Check your connection and try again.';
+      formError.textContent = (err.message.startsWith('Wrong') ? err.message : 'Could not reach the server. Check your connection and try again.');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Review & Submit';
@@ -1107,7 +1107,7 @@
         body: JSON.stringify({ ...confirmedData, accessCode: document.getElementById('accessCode').value.trim() })
       });
 
-      if (!res.ok) throw new Error('Server error ' + res.status);
+      if (!res.ok) throw new Error(res.status === 403 ? 'Wrong access code. Check it and try again - capital letters matter.' : 'Server error ' + res.status);
 
       reviewCard.style.display = 'none';
       successCard.style.display = 'block';

@@ -419,7 +419,7 @@
         body: JSON.stringify({ jobNumber, accessCode })
       });
 
-      if (!res.ok) throw new Error('Server error ' + res.status);
+      if (!res.ok) throw new Error(res.status === 403 ? 'Wrong access code. Check it and try again - capital letters matter.' : 'Server error ' + res.status);
       const result = await res.json();
 
       if (!result.found || !result.record?.id) {
@@ -454,7 +454,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
     } catch (err) {
-      formError.textContent = 'Could not reach the server. Check your connection and try again.';
+      formError.textContent = (err.message.startsWith('Wrong') ? err.message : 'Could not reach the server. Check your connection and try again.');
       formError.style.display = 'block';
     } finally {
       submitBtn.disabled = false;
@@ -532,7 +532,7 @@
         body: JSON.stringify(pendingPayload)
       });
 
-      if (!res.ok) throw new Error('Server error ' + res.status);
+      if (!res.ok) throw new Error(res.status === 403 ? 'Wrong access code. Check it and try again - capital letters matter.' : 'Server error ' + res.status);
 
       const cfg = actionConfig[currentAction];
       const jobName = document.getElementById('previewJobName').textContent;
